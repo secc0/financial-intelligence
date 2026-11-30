@@ -1,4 +1,4 @@
-def lossFunc (expected, prediction):
+def mse (expected, prediction):
     result = 0
     if len(expected) != len(prediction):
         raise ValueError("Os valores precisam ter o mesmo tamanho")

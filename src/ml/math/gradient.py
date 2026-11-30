@@ -1,5 +1,5 @@
 from .forward import forward
-from .loss import lossFunc
+from .loss import mse
 def gradient(inputs, weights, biases, expected, originalLoss):
     forwards = []
     for i in range(len(weights)):
@@ -7,7 +7,7 @@ def gradient(inputs, weights, biases, expected, originalLoss):
             for k in range(len(weights[i][j])):
                 weights[i][j][k] += 0.01
                 result = forward(inputs, weights, biases)
-                loss = lossFunc(expected, result)
+                loss = mse(expected, result)
                 grad = (loss - originalLoss) / 0.01
                 weights[i][j][k] -= 0.01
                 forwards.append(grad)
