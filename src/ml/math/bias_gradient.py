@@ -1,6 +1,5 @@
 from ml.math.forward import forward
 from ml.math.loss import mse
-from ml.math.gradient import gradient
 import copy
 def biasGrad(inputs, weights, biases, expected, originalLoss, epsilon):
     newBias = copy.deepcopy(biases)
@@ -12,9 +11,15 @@ def biasGrad(inputs, weights, biases, expected, originalLoss, epsilon):
             nPrediction = forward(inputs, weights, newBias)
             loss = mse(expected, nPrediction)
             newLoss.append(loss)
-            print("newLoss", newLoss)
             newBias[i][b] -= epsilon
     return lossGrad(biases, newLoss,originalLoss, epsilon)
+
+def updateBiases(biases, lr, gradients):
+    response = copy.deepcopy(biases)
+    for i in range(len(response)):
+            for j in range(len(response[i])):
+                response[i][j] = (biases[i][j] - (lr * gradients[i][j])) 
+    return response
 
 def lossGrad(biases, newLoss, ogLoss, epsilon):
     response = copy.deepcopy(biases)
@@ -28,3 +33,4 @@ def lossGrad(biases, newLoss, ogLoss, epsilon):
             response[i][j] = losses[k]
             k+=1
     return response
+

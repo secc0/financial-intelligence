@@ -10,5 +10,5 @@ def forward (inputs, weights, biases):
 def forwardLayer (inputs, weights, bias):
     layer = []
     for i in range(len(weights)):
-        layer.append(relu((dotProduct(inputs, weights[i]) + bias[i])))
+        layer.append((dotProduct(inputs, weights[i]) + bias[i]))
     return layer
