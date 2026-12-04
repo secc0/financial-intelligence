@@ -4,7 +4,6 @@ from ml.math.gradient import gradient
 from ml.math.optimizer import updateWeights
 from ml.math.bias_gradient import biasGrad, updateBiases
 import random
-import copy
 import csv
 import zipfile
 
@@ -72,11 +71,6 @@ def main():
 
     prediction = forward(inputs, weights, biases)
 
-    print("Inputs:", inputs)
-    print("Expected:", expected)
-    print("Prediction inicial:", prediction)
-    print("Loss inicial:", mse(expected, prediction))
-
     for epoch in range(2):
         total_loss = 0
 
@@ -91,10 +85,8 @@ def main():
             biases = updateBiases(biases, 0.001, BiasG)
 
             total_loss += loss
+        average_loss = total_loss / 10
+        print(f"Epoch {epoch + 1} | Loss: {average_loss:.8f}")
 
-        print("Loss médio:", total_loss / 10)
-
-
-    print("Melhor previsão:", forward(inputs, weights, biases))
 if __name__ == "__main__":
     main()
